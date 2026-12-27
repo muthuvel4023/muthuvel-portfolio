@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; color-scheme: dark; }
+body { @apply bg-ink font-sans text-slate-100 antialiased; }
+section[id] { scroll-margin-top: 4rem; }
+:focus-visible { @apply outline outline-2 outline-offset-2 outline-blue; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5; }
+  .btn { @apply inline-flex items-center gap-2 rounded-lg px-5 py-3 font-medium transition-colors; }
+  .field { @apply mt-1 block w-full rounded-lg border border-line bg-panel p-3 text-base; }
+}
+.grid-bg { background-image: radial-gradient(#5b8cff22 1px, transparent 1px); background-size: 26px 26px; }
+.ring { background: conic-gradient(#5b8cff, #9b7bff, transparent 70%, #5b8cff); animation: spin 8s linear infinite; }
+.caret { display: inline-block; width: 7px; height: 14px; margin-left: 4px; background: #5b8cff; animation: blink 1s steps(1) infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .ring, .caret { animation: none; } }
